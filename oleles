@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Ölelj meg egy könyvtárost! 💛</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg,#fceabb,#f8b500,#ff9a9e);
+  overflow-x: hidden;
+  padding: 40px;
+}
+
+.box {
+  background: white;
+  padding: 50px;
+  border-radius: 25px;
+  max-width: 650px;
+  margin: auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 18px 35px;
+  font-size: 22px;
+  border-radius: 60px;
+  border: none;
+  background: #ff6b81;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 10px;
+}
+
+button:hover { transform: scale(1.08); }
+
+#thanks {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #2ed573;
+  display: none;
+}
+
+.counter {
+  margin-top: 25px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.floating {
+  position: fixed;
+  bottom: 0;
+  font-size: 30px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+.share-btn { background: #1877f2; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>📚 Ölelj meg egy könyvtárost! 🤗</h1>
+  <h3>International Hug a Librarian Day – Március 1.</h3>
+  <p>
+    Küldj egy virtuális ölelést a<br>
+    <strong>Nyíregyházi Egyetem Központi Könyvtár</strong><br>
+    munkatársainak 💛
+  </p>
+
+  <button onclick="sendHug()">Virtuális ölelés küldése</button>
+  <br>
+
+  <button class="share-btn"
+    onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href),'_blank')">
+    Megosztás Facebookon 📘
+  </button>
+
+  <div id="thanks">💖 Köszönjük az ölelést a könyvtárosok nevében!</div>
+  <div class="counter">Összes elküldött ölelés: <span id="count">0</span></div>
+</div>
+
+<script>
+let hugCount = localStorage.getItem("hugCount") 
+    ? parseInt(localStorage.getItem("hugCount")) 
+    : 0;
+
+document.getElementById("count").innerText = hugCount;
+
+function sendHug() {
+    hugCount++;
+    localStorage.setItem("hugCount", hugCount);
+    document.getElementById("count").innerText = hugCount;
+
+    document.getElementById("thanks").style.display = "block";
+    playSound();
+    createHeart();
+
+    setTimeout(() => {
+        document.getElementById("thanks").style.display = "none";
+    }, 3000);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💛";
+    heart.className = "floating";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+
+function playSound() {
+    const audio = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=pop-94319.mp3");
+    audio.volume = 0.4;
+    audio.play();
+}
+</script>
+
+</body>
+</html>
